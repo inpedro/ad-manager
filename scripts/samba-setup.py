@@ -663,7 +663,7 @@ def connect(args):
     port = int(args.url.rsplit(":", 1)[1]) if args.url.count(":") == 2 else (636 if args.url.startswith("ldaps") else 389)
     if not DRY and not port_open(host, port):
         fail(f"{host}:{port} does not answer")
-    tls = 'insecure_skip_verify = true   # chosen in the setup: switch to ca_file as soon as you can'
+    tls = 'insecure_skip_verify = false  # certificate verification required'
     if args.ca_file:
         if not Path(args.ca_file).is_file() and not DRY:
             fail(f"CA not found: {args.ca_file}")

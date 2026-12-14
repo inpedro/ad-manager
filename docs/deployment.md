@@ -122,7 +122,7 @@ The screen is in tabs: **General**, **Company**, **Directory**, **Panel server**
 to the audit log (`settings.update`, `settings.logo`, `settings.config`).
 
 **Directory** changes the `[ad]` keys of `config.toml` — `url`, `domain`, `base_dn`, `start_tls`, `ca_file`,
-`insecure_skip_verify`, `admin_group` — through the **agent on the panel's host** (the registered server whose queue
+`admin_group` — through the **agent on the panel's host** (the registered server whose queue
 is the panel's own `agent.queue`; the panel's service cannot write `config.toml`, which the root agent also reads):
 
 1. the panel checks that you are still an administrator and that you can connect, bind and be in the administrators

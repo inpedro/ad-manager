@@ -19,7 +19,7 @@ scripts/demo-seed.sh  # fictitious data for demos and screenshots
 Panel with hot reload:
 
 ```bash
-AD_URL=ldaps://127.0.0.1:6636 AD_DOMAIN=empresa.test AD_INSECURE_SKIP_VERIFY=true AD_LISTEN=127.0.0.1:8080 \
+AD_URL=ldaps://127.0.0.1:6636 AD_DOMAIN=empresa.test AD_CA_FILE=/path/to/samba-ca.pem AD_LISTEN=127.0.0.1:8080 \
   dist/ad-manager server --insecure-dev --config /dev/null
 make dev              # http://localhost:5173 with a proxy for /api
 ```

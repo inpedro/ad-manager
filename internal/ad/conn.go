@@ -93,7 +93,10 @@ func Dial(cfg *Config, login, password string) (*Conn, error) {
 	if password == "" {
 		return nil, ErrBadLogin // a bind without password becomes an anonymous bind in AD
 	}
-	tc := &tls.Config{InsecureSkipVerify: cfg.InsecureSkipVerify} //nolint:gosec // explicit opt-in for the lab
+	if cfg.InsecureSkipVerify {
+		return nil, errors.New("insecure_skip_verify is disabled: configure ca_file or trust the DC certificate")
+	}
+	tc := &tls.Config{MinVersion: tls.VersionTLS12}
 	if u := strings.TrimPrefix(strings.TrimPrefix(cfg.URL, "ldaps://"), "ldap://"); u != "" {
 		host, _, err := net.SplitHostPort(u)
 		if err != nil {

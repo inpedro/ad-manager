@@ -448,11 +448,6 @@ const readonlyRows = computed(() => {
               ><input v-model="confForm['ad.start_tls']" type="checkbox" :disabled="confLocked('ad.start_tls')" />
               {{ t('StartTLS on ldap://') }} <span class="font-mono text-fg-muted">ad.start_tls</span></label
             >
-            <label class="flex items-center gap-2"
-              ><input v-model="confForm['ad.insecure_skip_verify']" type="checkbox" :disabled="confLocked('ad.insecure_skip_verify')" />
-              {{ t("Don't verify the DC's certificate (lab only)") }}
-              <span class="font-mono text-fg-muted">ad.insecure_skip_verify</span></label
-            >
           </div>
         </div>
         <p v-if="applying" class="flex items-center gap-2 border-l-4 border-warn bg-warn-soft px-3 py-2">

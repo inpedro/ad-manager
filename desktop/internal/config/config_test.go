@@ -75,7 +75,7 @@ token = "secret-token"
 		t.Fatalf("notice: %q", f.Notice)
 	}
 	b, _ := os.ReadFile(f.Path)
-	if strings.Contains(string(b), "secret-token") || strings.Contains(string(b), "[painel]") || !strings.Contains(string(b), "insecure = true") {
+	if strings.Contains(string(b), "secret-token") || strings.Contains(string(b), "[painel]") || strings.Contains(string(b), "insecure") {
 		t.Fatalf("rewritten file:\n%s", b)
 	}
 	// a pin replaces the legacy insecure

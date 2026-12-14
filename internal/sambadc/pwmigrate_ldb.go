@@ -337,29 +337,14 @@ func (e *ldbEnv) openSource(ctx context.Context, src PwSource, password string) 
 	return s, nil
 }
 
-// sourceLDAP binds without the password ever travelling: NTLM over plain LDAP, as a 2008 DC takes it; else Kerberos
-// (GSSAPI) over LDAPS, as Samba's "ldap server require strong auth" and a Windows DC with LDAP signing want (go-ldap's
-// NTLM bind is Microsoft's own, which Samba does not offer). The certificate is not checked: the listing is only a
-// proposal, verified account by account in the sealed DRS reply.
+// sourceLDAP binds with Kerberos (GSSAPI) over verified LDAPS. Plaintext LDAP and NTLM are not accepted for password
+// migration because the NTLM challenge-response would not be protected by a TLS channel.
 func sourceLDAP(host, dcName, realm, sam, password string) (*ldap.Conn, error) {
 	dialer := ldap.DialWithDialer(&net.Dialer{Timeout: 10 * time.Second})
-	var errs []error
-	if l, err := ldap.DialURL("ldap://"+net.JoinHostPort(host, "389"), dialer); err != nil {
-		errs = append(errs, err)
-	} else {
-		l.SetTimeout(60 * time.Second)
-		if err = l.NTLMBind(realm, sam, password); err == nil {
-			return l, nil
-		}
-		l.Close()
-		if ldap.IsErrorWithCode(err, ldap.LDAPResultInvalidCredentials) {
-			return nil, errors.New("source authentication failed")
-		}
-		errs = append(errs, err)
-	}
-	l, err := ldap.DialURL("ldaps://"+net.JoinHostPort(host, "636"), dialer, ldap.DialWithTLSConfig(&tls.Config{InsecureSkipVerify: true})) //nolint:gosec // see above
+	tc := &tls.Config{MinVersion: tls.VersionTLS12, ServerName: dcName}
+	l, err := ldap.DialURL("ldaps://"+net.JoinHostPort(host, "636"), dialer, ldap.DialWithTLSConfig(tc))
 	if err != nil {
-		return nil, errors.Join(append([]error{errors.New("source LDAP unreachable")}, append(errs, err)...)...)
+		return nil, errors.Join(errors.New("source LDAPS unreachable"), err)
 	}
 	l.SetTimeout(60 * time.Second)
 	cfg := krbconfig.New()
@@ -380,7 +365,7 @@ func sourceLDAP(host, dcName, realm, sam, password string) (*ldap.Conn, error) {
 	}
 	if err != nil {
 		l.Close()
-		return nil, errors.Join(append([]error{errors.New("source LDAP bind failed")}, append(errs, err)...)...)
+		return nil, errors.Join(errors.New("source LDAP bind failed"), err)
 	}
 	return l, nil
 }

@@ -18,12 +18,12 @@ import (
 // keys, read only by the panel, and two write-mode switches of the agent itself, turned on from the panel by the
 // operator's choice (they give the panel's administrators the agent's GPO import, password migration and DC file
 // modes). Other keys the root agent reads (redis, samba, the logs, the rest of [agent]) stay out.
-var PanelKeys = []string{"ad.url", "ad.domain", "ad.base_dn", "ad.start_tls", "ad.ca_file", "ad.insecure_skip_verify", "ad.admin_group",
+var PanelKeys = []string{"ad.url", "ad.domain", "ad.base_dn", "ad.start_tls", "ad.ca_file", "ad.admin_group",
 	"agent.dc_file_server", "agent.import_modes"}
 
 // PanelKeyEnv maps a panel key to the environment variable that overrides it (Load).
 var PanelKeyEnv = map[string]string{"ad.url": "AD_URL", "ad.domain": "AD_DOMAIN", "ad.base_dn": "AD_BASE_DN",
-	"ad.ca_file": "AD_CA_FILE", "ad.admin_group": "AD_ADMIN_GROUP", "ad.insecure_skip_verify": "AD_INSECURE_SKIP_VERIFY"}
+	"ad.ca_file": "AD_CA_FILE", "ad.admin_group": "AD_ADMIN_GROUP"}
 
 // PanelField returns a pointer to the field of a panel key (*string or *bool), nil for any other key.
 func (c *Config) PanelField(key string) any {
@@ -38,8 +38,6 @@ func (c *Config) PanelField(key string) any {
 		return &c.AD.StartTLS
 	case "ad.ca_file":
 		return &c.AD.CAFile
-	case "ad.insecure_skip_verify":
-		return &c.AD.InsecureSkipVerify
 	case "ad.admin_group":
 		return &c.AD.AdminGroup
 	case "agent.dc_file_server":

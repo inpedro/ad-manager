@@ -104,6 +104,13 @@ func TestPinnedCertificateOnly(t *testing.T) {
 	}
 }
 
+func TestLegacyInsecureRejected(t *testing.T) {
+	p, err := New("https://panel.example:8443", "", true)
+	if p != nil || err != ErrInsecureLegacy {
+		t.Fatalf("legacy insecure: panel=%v err=%v", p, err)
+	}
+}
+
 func TestPathConfinedToAPI(t *testing.T) {
 	var hits atomic.Int32
 	p := pinned(t, fakePanel(t, &hits))

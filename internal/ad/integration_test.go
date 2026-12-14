@@ -25,7 +25,7 @@ func testCfg() *Config {
 		}
 		return d
 	}
-	return &Config{URL: env("AD_TEST_URL", "ldaps://127.0.0.1:6636"), Domain: env("AD_TEST_DOMAIN", "empresa.test"), InsecureSkipVerify: true}
+	return &Config{URL: env("AD_TEST_URL", "ldaps://127.0.0.1:6636"), Domain: env("AD_TEST_DOMAIN", "empresa.test"), CAFile: env("AD_TEST_CA_FILE", "")}
 }
 
 // adminPass returns the test Administrator password.

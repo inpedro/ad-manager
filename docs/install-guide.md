@@ -112,14 +112,13 @@ The panel reads:
 
 | Section | Keys | Notes |
 |---|---|---|
-| `[ad]` | `url`, `domain`, `base_dn`, `start_tls`, `ca_file`, `insecure_skip_verify`, `admin_group` | `ldaps://` to a DC; `ca_file` is the CA of the DC's certificate; `insecure_skip_verify` only in a lab |
+| `[ad]` | `url`, `domain`, `base_dn`, `start_tls`, `ca_file`, `admin_group` | `ldaps://` to a DC; `ca_file` is the CA of the DC's certificate |
 | `[server]` | `listen`, `cert_file`, `key_file`, `self_signed`, `session_minutes`, `audit_log`, `access_log`, `trust_proxy` | HTTPS is required outside loopback |
 | `[db]` | `path` | SQLite: file servers, AD profiles, Settings |
 | `[redis]` | `addr`, `password`, `db`, `tls` | optional: queues and `/asynqmon`; the password goes in `env` |
 | `[samba]` | `log_dir` | the Logs page on a DC |
 | (top) | `setup` | `true` only on a fresh `.deb` install: the wizard |
 
-`AD_*` variables override the file (`AD_URL`, `AD_DOMAIN`, `AD_BASE_DN`, `AD_CA_FILE`, `AD_INSECURE_SKIP_VERIFY`,
 `AD_ADMIN_GROUP`, `AD_LISTEN`, `AD_SELF_SIGNED`, `AD_DB`, `AD_REDIS_ADDR`, `AD_REDIS_PASSWORD`, `AD_SAMBA_LOG_DIR`);
 put them in `/opt/ad-manager/env`. **No credential goes in `config.toml`**: operators sign in with their own domain
 account (Domain Admins only), and the CLI reads `AD_USER`/`AD_PASSWORD`.

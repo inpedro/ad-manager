@@ -129,7 +129,7 @@ func (s *Server) routes() *echo.Echo {
 	} else {
 		e.IPExtractor = echo.ExtractIPDirect()
 	}
-	e.Use(emw.Recover(), securityHeaders, s.requestLog())
+	e.Use(emw.Recover(), securityHeaders, csrfProtection, s.requestLog())
 
 	api := e.Group("/api")
 	if s.cfg.Setup { // a fresh installation: only the setup wizard
@@ -339,6 +339,22 @@ func securityHeaders(next echo.HandlerFunc) echo.HandlerFunc {
 		h.Set("Referrer-Policy", "no-referrer")
 		h.Set("Strict-Transport-Security", "max-age=31536000")
 		h.Set("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'")
+		return next(c)
+	}
+}
+
+// csrfProtection rejects cross-origin state-changing requests before they reach authenticated handlers.
+func csrfProtection(next echo.HandlerFunc) echo.HandlerFunc {
+	return func(c *echo.Context) error {
+		r := c.Request()
+		if r.Method != http.MethodGet && r.Method != http.MethodHead && r.Method != http.MethodOptions {
+			if origin := r.Header.Get("Origin"); origin != "" && !sameOrigin(r) {
+				return c.JSON(http.StatusForbidden, msg("cross-origin request refused"))
+			}
+			if site := r.Header.Get("Sec-Fetch-Site"); site == "cross-site" {
+				return c.JSON(http.StatusForbidden, msg("cross-origin request refused"))
+			}
+		}
 		return next(c)
 	}
 }

@@ -12,7 +12,7 @@ There are **26 tools**: 10 read tools (always available) and 16 write tools (onl
 |---|---|
 | `AD_URL`, `AD_DOMAIN` | DC and domain (`ldaps://dc01.example.local`, `example.local`); or `[ad]` in `config.toml` |
 | `AD_USER`, `AD_PASSWORD` | operator credential (the MCP server cannot prompt for the password: set it in the client) |
-| `AD_CA_FILE` / `AD_INSECURE_SKIP_VERIFY` | CA of the DC certificate (Samba: `/var/lib/samba/private/tls/ca.pem`) / lab only |
+| `AD_CA_FILE` | CA of the DC certificate (Samba: `/var/lib/samba/private/tls/ca.pem`) |
 | `AD_PANEL_URL` | panel, for `ad_user_password_link` and `ad_share_acl` (e.g. `https://dc01.example.local:8443`) |
 | `AD_PANEL_INSECURE` | `true` accepts the panel's self-signed certificate |
 | `AD_SOURCE_PASSWORD_FILE` | 0600 file with the source AD password, for `ad_import_plan`/`ad_import_apply` (the password never goes through the agent's calls) |
@@ -132,7 +132,7 @@ The same as the server's, enforced in the `internal/ad` package — the agent ca
 
 ```bash
 make samba-up        # test Samba in Docker
-AD_URL=ldaps://127.0.0.1:6636 AD_DOMAIN=empresa.test AD_INSECURE_SKIP_VERIFY=true \
+AD_URL=ldaps://127.0.0.1:6636 AD_DOMAIN=empresa.test AD_CA_FILE=/path/to/samba-ca.pem \
   AD_USER=Administrator AD_PASSWORD=Teste-ad-manager-2026 npx @modelcontextprotocol/inspector dist/ad-manager mcp --allow-write
 ```
 

@@ -10,7 +10,7 @@
 # inside it (samba-tool); with PANEL_URL, shares are created through the panel's agent.
 set -euo pipefail
 DOMAIN=${AD_DOMAIN:-empresa.test}
-export AD_URL="${AD_URL:-ldaps://127.0.0.1:6636}" AD_DOMAIN=$DOMAIN AD_INSECURE_SKIP_VERIFY=true
+export AD_URL="${AD_URL:-ldaps://127.0.0.1:6636}" AD_DOMAIN=$DOMAIN
 export AD_USER=Administrator AD_PASSWORD="${AD_TEST_PASSWORD:-Teste-ad-manager-2026}"
 [[ "$AD_URL" =~ ^ldaps?://127\.0\.0\.1(:[0-9]+)?/?$ ]] || { echo "only against a local test domain" >&2; exit 1; }
 [[ -z "${PANEL_URL:-}" || "$PANEL_URL" =~ ^https://127\.0\.0\.1(:[0-9]+)?/?$ ]] || { echo "PANEL_URL must be local" >&2; exit 1; }

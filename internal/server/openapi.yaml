@@ -884,7 +884,7 @@ paths:
     get:
       tags: [Settings]
       summary: "The panel's editable config.toml keys ([ad]): values, environment locks, the local agent and the last apply"
-      description: "keys and values: ad.url, ad.domain, ad.base_dn, ad.start_tls, ad.ca_file, ad.insecure_skip_verify, ad.admin_group, agent.dc_file_server, agent.import_modes (the values of config.toml as it is now); env: the keys set by an AD_* variable (locked); agent: {id, name} of the one registered agent whose queue is the panel's agent.queue, or agent_error; last: the last panel:config task (task, keys, user, at, state, error)."
+      description: "keys and values: ad.url, ad.domain, ad.base_dn, ad.start_tls, ad.ca_file, ad.admin_group, agent.dc_file_server, agent.import_modes (the values of config.toml as it is now); env: the keys set by an AD_* variable (locked); agent: {id, name} of the one registered agent whose queue is the panel's agent.queue, or agent_error; last: the last panel:config task (task, keys, user, at, state, error)."
       responses: { "200": { description: OK } }
     put:
       tags: [Settings]

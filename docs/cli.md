@@ -19,7 +19,7 @@ export AD_USER=administrator@example.local        # also: user or EXAMPLE\user
 - Every change goes to `audit.log` with the origin `cli`.
 
 Configuration: `--config file` or `./config.toml` or `/opt/ad-manager/config.toml`; `AD_*` variables override it
-(`AD_URL`, `AD_DOMAIN`, `AD_BASE_DN`, `AD_CA_FILE`, `AD_INSECURE_SKIP_VERIFY`, `AD_ADMIN_GROUP`…).
+( `AD_URL`, `AD_DOMAIN`, `AD_BASE_DN`, `AD_CA_FILE`, `AD_ADMIN_GROUP`…).
 
 ## Global options
 

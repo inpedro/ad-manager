@@ -10,6 +10,17 @@ import (
 	"github.com/go-ldap/ldap/v3"
 )
 
+func TestDialRejectsInsecureSkipVerify(t *testing.T) {
+	_, err := Dial(&Config{
+		URL:                "ldaps://dc.empresa.test",
+		Domain:             "empresa.test",
+		InsecureSkipVerify: true,
+	}, "administrator", "password")
+	if err == nil || !strings.Contains(err.Error(), "insecure_skip_verify is disabled") {
+		t.Fatalf("Dial accepted insecure_skip_verify: %v", err)
+	}
+}
+
 func TestBindName(t *testing.T) {
 	for in, want := range map[string][2]string{
 		"joao":             {"joao@empresa.net", "joao"},

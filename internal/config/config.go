@@ -174,9 +174,6 @@ func finish(c *Config) (*Config, error) {
 	if v, err := strconv.ParseBool(os.Getenv("AD_SELF_SIGNED")); err == nil {
 		c.Server.SelfSigned, c.Agent.SelfSigned = v, v
 	}
-	if v, err := strconv.ParseBool(os.Getenv("AD_INSECURE_SKIP_VERIFY")); err == nil {
-		c.AD.InsecureSkipVerify = v
-	}
 	if c.Server.AccessLog == "" && c.Server.AuditLog != "" {
 		c.Server.AccessLog = filepath.Join(filepath.Dir(c.Server.AuditLog), "access.log")
 	}

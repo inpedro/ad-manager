@@ -93,11 +93,7 @@ func (c *Config) Encode() ([]byte, error) {
 	set(panel, "url", c.URL)
 	set(panel, "user", c.User)
 	set(panel, "fingerprint", c.Fingerprint)
-	if c.Insecure && c.Fingerprint == "" {
-		panel["insecure"] = true
-	} else {
-		delete(panel, "insecure")
-	}
+	delete(panel, "insecure")
 	set(raw, "lang", c.Lang)
 	app := tableOf(raw, "appearance")
 	set(app, "theme", c.Theme)

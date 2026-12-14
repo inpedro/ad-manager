@@ -127,6 +127,20 @@ func TestRateLimit(t *testing.T) {
 	}
 }
 
+func TestCrossOriginMutationRefused(t *testing.T) {
+	_, h := newTest(t, true)
+	c := login(t, h)
+	req := httptest.NewRequest(http.MethodPost, "/api/logout", nil)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Origin", "https://attacker.example")
+	req.AddCookie(c)
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("cross-origin mutation: %d, want 403", rec.Code)
+	}
+}
+
 func TestSession(t *testing.T) {
 	s, h := newTest(t, true)
 	if rec := do(h, http.MethodGet, "/api/users", ""); rec.Code != http.StatusUnauthorized {

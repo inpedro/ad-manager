@@ -49,6 +49,7 @@ var ErrSessionEnded = errors.New("the session has ended: sign in again")
 
 // ErrURL is a panel URL that is not https://server[:port].
 var ErrURL = errors.New("Panel URL: enter an https://server:port URL") //nolint:staticcheck // the field's name starts the message
+var ErrInsecureLegacy = errors.New("legacy insecure desktop configuration is no longer accepted: configure a certificate fingerprint")
 
 // Panel is the configured panel and its current session (cookie jar). A sign-in or a sign-out starts a new session:
 // the requests still running for the previous one are cancelled.
@@ -63,19 +64,20 @@ type Panel struct {
 	cancel context.CancelFunc
 }
 
-// New is the panel at rawURL. A non-empty fingerprint ("sha256:<hex>") accepts exactly that certificate; insecure
-// (a legacy desktop.toml without a pin) accepts any; otherwise the system's roots verify it.
+// New is the panel at rawURL. A non-empty fingerprint ("sha256:<hex>") accepts exactly that certificate;
+// otherwise the system's roots verify it.
 func New(rawURL, fingerprint string, insecure bool) (*Panel, error) {
 	u, err := url.Parse(strings.TrimRight(rawURL, "/"))
 	if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
 		return nil, ErrURL
 	}
+	if insecure {
+		return nil, ErrInsecureLegacy
+	}
 	p := &Panel{base: u, tls: &tls.Config{MinVersion: tls.VersionTLS12}}
 	switch {
 	case fingerprint != "":
 		p.tls = PinnedTLS(fingerprint)
-	case insecure:
-		p.tls.InsecureSkipVerify = true //nolint:gosec // the legacy "accept any certificate" of an unpinned file
 	}
 	p.reset()
 	return p, nil
